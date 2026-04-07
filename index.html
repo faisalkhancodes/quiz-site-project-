@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Quiz App</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-layer-group"></i> Study<span>Stack</span></h1>
+            <button class="btn btn-outline" id="add-card-btn">
+                <i class="fa-solid fa-plus"></i> New Card
+            </button>
+        </header>
+
+        <main>
+            <!-- Progress / Total Stats -->
+            <div class="deck-stats">
+                <span id="current-card-num">Card 0</span> of <span id="total-cards-num">0</span>
+                <button id="clear-all-btn" class="btn btn-ghost" title="Clear all flashcards"><i
+                        class="fa-solid fa-trash-can"></i></button>
+            </div>
+
+            <!-- Empty State Message -->
+            <div id="empty-state" class="empty-state">
+                <i class="fa-regular fa-folder-open"></i>
+                <h2>Your deck is empty</h2>
+                <p>Click "New Card" to add some flashcards and start studying!</p>
+            </div>
+
+            <!-- Flashcard Display Area -->
+            <div class="card-container" id="card-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-inner" id="flashcard-inner">
+                        <div class="flashcard-front">
+                            <span class="card-label">Question</span>
+                            <h2 id="card-question">What is the capital of France?</h2>
+                            <div class="card-actions">
+                                <button class="action-btn edit-btn" title="Edit this card"><i
+                                        class="fa-solid fa-pen"></i></button>
+                                <button class="action-btn delete-btn" title="Delete this card"><i
+                                        class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div class="flashcard-back">
+                            <span class="card-label">Answer</span>
+                            <h2 id="card-answer">Paris</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls (Flip/Next/Prev) -->
+            <div class="navigation-controls" id="navigation-controls">
+                <button class="nav-btn" id="prev-btn" disabled>
+                    <i class="fa-solid fa-chevron-left"></i> Previous
+                </button>
+                <button class="btn btn-primary" id="flip-btn">
+                    <i class="fa-solid fa-rotate"></i> Show Answer
+                </button>
+                <button class="nav-btn" id="next-btn" disabled>
+                    Next <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Card Modal Window -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Flashcard</h2>
+                <button class="close-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="card-form">
+                <div class="form-group">
+                    <label for="question-input">Question / Term</label>
+                    <textarea id="question-input" rows="3" placeholder="Enter question..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="answer-input">Answer / Definition</label>
+                    <textarea id="answer-input" rows="3" placeholder="Enter answer..." required></textarea>
+                </div>
+                <!-- Hidden inputs for tracking edit mode -->
+                <input type="hidden" id="edit-mode" value="false">
+                <input type="hidden" id="edit-id" value="">
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
